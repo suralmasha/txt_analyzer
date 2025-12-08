@@ -8,9 +8,11 @@ ruff-format:
 
 test:
 	poetry run pytest -vv
+test-unit:
+	poetry run pytest tests/test_analyzer.py
 test-api:
 	poetry run pytest tests/test_api.py -vv
-test-api:
+test-api-docker:
 	poetry run pytest tests/test_api_docker.py -vv
 
 api:
