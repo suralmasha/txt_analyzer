@@ -1,0 +1,27 @@
+init:
+	poetry install
+
+ruff-fix:
+	poetry run ruff check --fix
+ruff-format:
+	poetry run ruff format
+
+test:
+	poetry run pytest -vv
+test-api:
+	poetry run pytest tests/test_api.py -vv
+test-api:
+	poetry run pytest tests/test_api_docker.py -vv
+
+api:
+	poetry run uvicorn src.main:app
+api-dev:
+	poetry run uvicorn src.main:app --reload
+
+image:
+	docker build -t text-analyzer .
+cont:
+	docker run -p 8080:8080 -d --name text-analyzer text-analyzer
+log:
+	docker logs -f text-analyzer
+
