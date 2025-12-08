@@ -9,6 +9,6 @@
 # git config user.email "..."
 # git config user.name "..."
 # git add .
-# git remote add origin https://github.com/....git
+# git remote add origin https://github.com/*.git
 # git commit -m "Initial commit"
 # git push -u origin main
