@@ -20,8 +20,10 @@ api-dev:
 
 image:
 	docker build -t text-analyzer .
-cont:
+container:
 	docker run -p 8080:8080 -d --name text-analyzer text-analyzer
 log:
 	docker logs -f text-analyzer
+stop:
+	docker stop text-analyzer
 

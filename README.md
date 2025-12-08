@@ -13,8 +13,8 @@ API принимает произвольный текст и возвращае
 ```
 .
 ├── src/
-│   ├── text_analyzer/  # основная логика анализа текста
-│── tests/    # тесты
+│   └── text_analyzer/  # основная логика анализа текста
+│── tests/  # тесты
 │
 ├── .gitignore
 ├── .pre-commit-config.yaml
@@ -53,22 +53,22 @@ http://127.0.0.1:8000/docs
 
 Сборка образа:
 ```
-make docker-build
+make image
 ```
 
 Запуск контейнера:
 ```
-make docker-run-d
+make container
 ```
 
 Просмотр логов:
 ```
-make docker-logs
+make log
 ```
 
 Остановка контейнера:
 ```
-make docker-stop
+make stop
 ```
 
 ## Пример запроса и ответа
