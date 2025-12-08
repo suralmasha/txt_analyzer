@@ -4,9 +4,9 @@
 # poetry remove - удалить зависимости
 # poetry env use python3.** - выбрать питон
 # poetry env info --path - увидеть путь к питону
-# poetry update - обновить конфигурацию и poetry.lock
-# poetry install - устанавливает зависимости из poetry.lock (если он есть) или из pyproject.toml
-# poetry run ...
+# poetry update - обновить конфигурацию и poetry.lock - ДЛЯ РАЗРАБОТЧИКА
+# poetry install - устанавливает зависимости из poetry.lock (если он есть) или из pyproject.toml - ДЛЯ ПОЛЬЗОВАТЕЛЯ
+# poetry run ... - запустить команду
 
 [tool.poetry]
 package-mode = false
@@ -28,7 +28,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff (==0.14.8)"
+    "ruff (==0.14.8)",
+    "pre-commit (==4.5.0)"
 ]
 test = [
     "pytest (==9.0.2)",
