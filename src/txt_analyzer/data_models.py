@@ -2,14 +2,14 @@ from pydantic import BaseModel
 
 
 class Params(BaseModel):
-    """Здесь должно быть краткое описание модели данных"""
+    """Request parameters."""
 
     text: str
     top_n: int
 
 
 class Response(BaseModel):
-    """Здесь должно быть краткое описание модели данных"""
+    """Analysis result."""
 
     words: int
     chars: int
