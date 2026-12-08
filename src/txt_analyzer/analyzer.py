@@ -21,10 +21,6 @@ def analyze_text(params: Params) -> Response:
     word_count = len(words)
     top_words = Counter(words).most_common(params.top_n)
 
-    if params.text:
-        language = detect(params.text)
-    else:
-        language = 'undefined'
     language = _detect_language(params.text) if words else 'undefined'
 
     return Response(words=word_count, chars=chars, top_words=top_words, language=language)
