@@ -25,5 +25,6 @@ def analyze_text(params: Params) -> Response:
         language = detect(params.text)
     else:
         language = 'undefined'
+    language = _detect_language(params.text) if words else 'undefined'
 
     return Response(words=word_count, chars=chars, top_words=top_words, language=language)
