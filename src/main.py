@@ -1,6 +1,14 @@
+import logging
+
 from fastapi import FastAPI
 
 from txt_analyzer import Params, Response, analyze_text
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s | %(message)s',
+)
+logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
@@ -23,4 +31,5 @@ async def ping() -> dict[str, str]:
 @app.post('/analyze')
 async def analyze(data: Params) -> Response:
     """Эндпоинт для анализа текста."""
+    logger.info('Started text analyzing')
     return analyze_text(data)
