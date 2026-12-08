@@ -1,7 +1,7 @@
 [project]
 name = "test-project-turnkey"
 version = "1.0.0"
-description = "Add your description here"
+description = "Text Analyzer API: FastAPI-service for basic text analysis"
 authors = [
     { name = 'Alexandra Badasyan', email = '...' },
 ]
