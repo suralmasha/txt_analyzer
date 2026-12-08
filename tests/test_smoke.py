@@ -10,7 +10,7 @@ base_url = 'http://localhost:8000'  # предполагаем, что серв�
 
 
 def test_ping():
-    url = f'{base_url}/ping'  # http://localhost:8080/ping
+    url = f'{base_url}/ping'  # http://localhost:8000/ping
     response = requests.get(url)
 
     assert response.status_code == 200

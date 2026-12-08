@@ -6,20 +6,11 @@
 """
 
 import pytest
-from fastapi.testclient import TestClient
 
-from main import app
-
-# # Фикстура client с областью действия по умолчанию создает новый клиент для каждого теста
-# @pytest.fixture
-# def client():
-#     with TestClient(app) as test_client:
-#         yield test_client  # передай клиент тесту, дождись завершения теста, затем выйди из with и закрой клиент
-
-client = TestClient(app)
+# client = TestClient(app)  # Без мока нужно было бы создать общий клиент
 
 
-def test_ping():
+def test_ping(client):
     response = client.get('/ping')
 
     assert response.status_code == 200
@@ -28,7 +19,7 @@ def test_ping():
     assert data['message'] == 'pong'
 
 
-def test_analyze_text_empty():
+def test_analyze_text_empty(client):
     response = client.post('/analyze', json={'text': '', 'top_n': 2})
 
     assert response.status_code == 200
@@ -47,7 +38,7 @@ def test_analyze_text_empty():
     # Запускать uvicorn, Docker или занимать порт для этой проверки не требуется.
 
 
-def test_analyze_text_basic(mock_detect):
+def test_analyze_text_basic(client, mock_detect):
     text = 'hello world hello'
     response = client.post('/analyze', json={'text': text, 'top_n': 2})
 
@@ -65,20 +56,17 @@ def test_analyze_text_basic(mock_detect):
     assert ['world', 1] in data['top_words']
 
 
-# @pytest.mark.parametrize(
-#     ('payload', 'field'),
-#     [
-#         ({'top_n': 2}, 'text'),
-#         ({'text': 'hello'}, 'top_n'),
-#         ({'text': 'hello', 'top_n': 'много'}, 'top_n'),
-#     ],
-# )
-# def test_analyze_rejects_invalid_input(client, payload, field):
-#     response = client.post('/analyze', json=payload)
-#
-#     assert response.status_code == 422
-#     errors = response.json()['detail']
-#     assert any(error['loc'] == ['body', field] for error in errors)
+@pytest.mark.parametrize(
+    ('payload', 'field'),
+    [
+        ({'top_n': 2}, 'text'),
+        ({'text': 'hello'}, 'top_n'),
+        ({'text': 'hello', 'top_n': 'много'}, 'top_n'),
+    ],
+)
+def test_analyze_rejects_invalid_input(client, payload, field):
+    response = client.post('/analyze', json=payload)
 
-# сейчас top_n объявлен как int без ограничения gt=0
-# Что будет, если передать отрицательное значение?
+    assert response.status_code == 422
+    errors = response.json()['detail']
+    assert any(error['loc'] == ['body', field] for error in errors)
