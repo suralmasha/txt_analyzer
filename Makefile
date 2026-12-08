@@ -2,9 +2,9 @@ sync:  # приводит окружение в соответствие с pypr
 	uv sync --all-groups
 
 lint:
-	poetry run ruff check --fix
+	uv run ruff check --fix
 format:
-	poetry run ruff format
+	uv run ruff format
 
 test:
 	uv run --group test pytest -vv
